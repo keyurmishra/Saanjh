@@ -7,8 +7,8 @@ const geistSans = Geist({ subsets: ['latin'], variable: '--font-geist-sans' })
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' })
 
 export const metadata: Metadata = {
-  title: 'Saanjh — Good food, second chances',
-  description: 'Discover delicious surplus food from neighbourhood bakeries and kitchens in South Delhi. Rescue a bag, enjoy it tonight, waste less together.',
+  title: 'Saanjh — Good food, shared differently',
+  description: 'Discover fresh bakery and restaurant finds in South Delhi. Share a good meal, support neighbourhood kitchens, and waste less together.',
   generator: 'v0.app',
   icons: {
     icon: [
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: 'light',
-  themeColor: '#f5f3ec',
+  themeColor: '#f4f1e9',
   width: 'device-width',
   initialScale: 1,
 }
