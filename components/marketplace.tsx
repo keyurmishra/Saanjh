@@ -102,6 +102,7 @@ export function Marketplace() {
         <div className="topbar-actions">
           <span className="location-pill"><MapPin size={15} strokeWidth={1.8} /> <span>South Delhi</span><ChevronDown size={14} /></span>
           <button className="bag-button" aria-label={`My bags${basketCount ? `, ${basketCount} items` : ''}`} onClick={() => setView('bags')}><ShoppingBag size={19} strokeWidth={1.8} /><span>My bags</span>{basketCount > 0 && <i>{basketCount}</i>}</button>
+          <a className="location-pill" href="/login">Log in</a>
           <button className="avatar-button" aria-label="Open partner dashboard" onClick={() => setView('partner')}>M</button>
         </div>
       </header>

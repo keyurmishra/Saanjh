@@ -1,0 +1,79 @@
+/* Logged-in screens. Same cream, maroon and type as the Saanjh editorial demo.
+   Everything sits under .desk so it cannot touch the marketing page. */
+.desk {
+  --bg: #fef7eb; --ink: #141110; --muted: #5e554b; --soft: #f7ebd7; --line: #e8d9c2;
+  --maroon: #3c0002; --acc: #a5452e; --good: #2f6b3a;
+  --serif: var(--font-desk-serif), Georgia, serif; --mono: var(--font-desk-mono), ui-monospace, monospace;
+  min-height: 100vh; background: var(--bg); color: var(--ink); font-size: 16px; line-height: 1.5;
+}
+.desk main { width: min(1080px, 100%); margin: 0 auto; padding: 36px 20px 80px; display: grid; gap: 40px; }
+.desk main.narrow { width: min(460px, 100%); }
+.desk h1, .desk h2, .desk h3 { font-family: var(--serif); font-weight: 400; line-height: 1.1; color: var(--maroon); margin: 0; }
+.desk h1 { font-size: clamp(40px, 6vw, 60px); }
+.desk h2 { font-size: 30px; }
+.desk h2::before { content: '//\00a0'; color: var(--acc); }
+.desk h3 { font-size: 24px; }
+.desk p { margin: 0; }
+.desk .muted { color: var(--muted); font-size: 15px; }
+.desk section { display: grid; gap: 16px; min-width: 0; }
+.desk .top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 20px; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+.desk .word { font-family: var(--serif); font-size: 32px; line-height: 1; color: var(--maroon); }
+.desk .word i { color: var(--acc); font-style: normal; }
+.desk .grow { flex: 1; }
+.desk .top a:not(.word), .desk .area, .desk .tabs a, .desk .link, .desk .btn, .desk .pill, .desk .picker, .desk th {
+  font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
+}
+.desk .area { color: var(--acc); }
+.desk .top a:not(.word), .desk .link { min-height: 44px; display: inline-flex; align-items: center; }
+.desk .link { border: 0; background: none; padding: 0; color: var(--maroon); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+.desk .tabs { display: flex; gap: 24px; overflow-x: auto; border-bottom: 1px solid var(--line); }
+.desk .tabs a { padding: 12px 0; white-space: nowrap; color: var(--muted); border-bottom: 2px solid transparent; }
+.desk .tabs a[aria-current] { color: var(--maroon); border-color: var(--maroon); }
+.desk label { display: grid; gap: 6px; font-size: 15px; color: var(--muted); }
+.desk input, .desk select, .desk textarea {
+  font: inherit; font-size: 16px; color: var(--ink); background: #fffdf8; border: 1px solid #b9a78f; border-radius: 0;
+  min-height: 46px; padding: 10px 12px; width: 100%; min-width: 0;
+}
+.desk input:focus-visible, .desk select:focus-visible, .desk textarea:focus-visible, .desk button:focus-visible, .desk a:focus-visible { outline: 2px solid var(--maroon); outline-offset: 2px; }
+.desk .check { display: flex; align-items: center; gap: 10px; color: var(--ink); }
+.desk .check input { width: 22px; min-height: 22px; accent-color: var(--maroon); flex: none; }
+.desk .phone { display: flex; align-items: center; border: 1px solid #b9a78f; background: #fffdf8; }
+.desk .phone i { padding-left: 12px; font-style: normal; }
+.desk .phone input { border: 0; background: none; outline: none !important; }
+.desk .phone:focus-within { outline: 2px solid var(--maroon); outline-offset: 2px; }
+.desk .code-input { font-family: var(--mono); font-size: 26px; letter-spacing: .3em; }
+.desk .btn { min-height: 46px; padding: 0 18px; border: 1px solid var(--maroon); background: var(--maroon); color: var(--bg); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.desk .btn::before { content: '[\00a0'; } .desk .btn::after { content: '\00a0]'; }
+.desk .btn.quiet { background: none; color: var(--maroon); }
+.desk .btn:disabled { opacity: .6; cursor: default; }
+.desk .stack { display: grid; gap: 16px; }
+.desk .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 16px; align-items: end; }
+.desk .fields .wide { grid-column: 1 / -1; }
+.desk .line { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+.desk .line label { flex: 1 1 150px; }
+.desk .msg { flex-basis: 100%; grid-column: 1 / -1; font-size: 15px; color: var(--good); }
+.desk .msg:empty { display: none; }
+.desk .msg.bad { color: var(--acc); }
+.desk .panel { border: 1px solid var(--line); padding: 20px; display: grid; gap: 14px; align-content: start; min-width: 0; }
+.desk .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 18px; }
+.desk .row { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+.desk .note { background: var(--soft); padding: 16px 18px; }
+.desk .pill { color: var(--muted); }
+.desk .pill.approved, .desk .pill.reserved { color: var(--good); }
+.desk .pill.suspended, .desk .pill.pending, .desk .pill.no_show { color: var(--acc); }
+.desk .price { font-family: var(--serif); font-size: 30px; line-height: 1; color: var(--maroon); }
+.desk s { color: var(--muted); }
+.desk .code { font-family: var(--mono); font-size: 40px; letter-spacing: .14em; line-height: 1; color: var(--maroon); }
+.desk .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border-top: 1px solid var(--line); }
+.desk .stats div { padding: 16px 16px 16px 0; border-bottom: 1px solid var(--line); }
+.desk .stats b { display: block; font-family: var(--serif); font-weight: 400; font-size: 38px; line-height: 1.1; color: var(--maroon); }
+.desk .scroll { overflow-x: auto; }
+.desk table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.desk th, .desk td { text-align: left; padding: 12px 14px 12px 0; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.desk th { font-weight: 400; color: var(--muted); }
+.desk td a { color: var(--maroon); text-decoration: underline; text-underline-offset: 3px; }
+.desk .picker { display: flex; align-items: center; gap: 10px; }
+.desk .picker select { width: auto; max-width: 100%; }
+.desk summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--maroon); text-decoration: underline; text-underline-offset: 4px; }
+.desk dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 18px; margin: 0; }
+.desk dt { color: var(--muted); } .desk dd { margin: 0; overflow-wrap: anywhere; }
