@@ -15,7 +15,7 @@
 .desk h3 { font-size: 24px; }
 .desk p { margin: 0; }
 .desk .muted { color: var(--muted); font-size: 15px; }
-.desk section { display: grid; gap: 16px; min-width: 0; }
+.desk section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; }
 .desk .top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 20px; padding: 14px 20px; border-bottom: 1px solid var(--line); }
 .desk .word { font-family: var(--serif); font-size: 32px; line-height: 1; color: var(--maroon); }
 .desk .word i { color: var(--acc); font-style: normal; }
@@ -70,10 +70,11 @@
 .desk .scroll { overflow-x: auto; }
 .desk table { width: 100%; border-collapse: collapse; font-size: 15px; }
 .desk th, .desk td { text-align: left; padding: 12px 14px 12px 0; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.desk td .btn { padding: 0 10px; }
 .desk th { font-weight: 400; color: var(--muted); }
 .desk td a { color: var(--maroon); text-decoration: underline; text-underline-offset: 3px; }
-.desk .picker { display: flex; align-items: center; gap: 10px; }
-.desk .picker select { width: auto; max-width: 100%; }
+.desk .picker { display: flex; align-items: center; gap: 10px; min-width: 0; max-width: 100%; }
+.desk .picker select { flex: 0 1 auto; width: auto; }
 .desk summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--maroon); text-decoration: underline; text-underline-offset: 4px; }
 .desk dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 18px; margin: 0; }
 .desk dt { color: var(--muted); } .desk dd { margin: 0; overflow-wrap: anywhere; }

@@ -16,9 +16,10 @@ export function Tabs({ tabs }: { tabs: { href: string; label: string }[] }) {
 
 export function BranchPicker({ shops, current }: { shops: { id: string; name: string; area: string }[]; current: string }) {
   const router = useRouter()
+  const path = usePathname()
   return (
     <label className="picker">Branch
-      <select value={current} onChange={(event) => router.push(`/shop/${event.target.value}`)}>
+      <select value={current} onChange={(event) => router.push(path.replace(current, event.target.value))}>
         {shops.map((shop) => <option key={shop.id} value={shop.id}>{shop.name}, {shop.area}</option>)}
       </select>
     </label>

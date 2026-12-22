@@ -2,7 +2,7 @@ import { ActionForm } from '@/components/account/action-form'
 import { Refresher } from '@/components/account/refresher'
 import { requireShop } from '@/lib/access'
 import { changeListing, markNotCollected, markPickedUp, postListing } from '@/lib/actions'
-import { clock, day, rupees, STATUS_LABEL } from '@/lib/format'
+import { clock, day, pickupWindow, rupees, STATUS_LABEL } from '@/lib/format'
 import { createClient } from '@/lib/supabase/server'
 
 export default async function ShopTonight({ params }: { params: Promise<{ shopId: string }> }) {
@@ -73,7 +73,7 @@ export default async function ShopTonight({ params }: { params: Promise<{ shopId
             <article className="panel" key={item.id}>
               <h3>{item.title}</h3>
               <p>{item.qty_left} of {item.qty_total} left at {rupees(item.price)}</p>
-              <p className="muted">Pickup {clock(item.pickup_from)} to {clock(item.pickup_till)}{item.paused && ', paused'}</p>
+              <p className="muted">Pickup {pickupWindow(item.pickup_from, item.pickup_till)}{item.paused && ', paused'}</p>
               <ActionForm action={changeListing} submit="Update" quiet hidden={{ listing: item.id }} className="line">
                 <label>Bags left<input key={item.qty_left} name="qty_left" type="number" min={0} max={item.qty_total} defaultValue={item.qty_left} required /></label>
               </ActionForm>

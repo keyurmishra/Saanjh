@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
-import { nextIndiaTime, normalizePhone } from '@/lib/format'
+import { normalizePhone, pickupTimes } from '@/lib/format'
 import { createClient } from '@/lib/supabase/server'
 
 export type FormState = { error?: string; ok?: string; phone?: string }
@@ -87,13 +87,12 @@ export async function raiseComplaint(_: FormState, form: FormData) {
 // ------------------------------------------------------------------ shops
 
 export async function postListing(_: FormState, form: FormData): Promise<FormState> {
-  const now = new Date()
-  const from = text(form, 'from') ? nextIndiaTime(text(form, 'from'), now) : now
-  const till = from && nextIndiaTime(text(form, 'till'), from)
-  if (!from || !till) return { error: 'Choose when pickup ends.' }
+  if (!text(form, 'till')) return { error: 'Choose when pickup ends.' }
+  const pickup = pickupTimes(text(form, 'from'), text(form, 'till'), new Date())
+  if (!pickup) return { error: 'Check the pickup times. Pickup must end after it starts, within 8 hours.' }
   return call('post_listing', {
-    p_bag_type_id: text(form, 'bag'), p_qty: number(form, 'qty'), p_pickup_from: from.toISOString(),
-    p_pickup_till: till.toISOString(), p_food_is_safe: form.get('safe') === 'on',
+    p_bag_type_id: text(form, 'bag'), p_qty: number(form, 'qty'), p_pickup_from: pickup.from.toISOString(),
+    p_pickup_till: pickup.till.toISOString(), p_food_is_safe: form.get('safe') === 'on',
   }, 'Listed. Customers can see it now.')
 }
 
