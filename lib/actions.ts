@@ -124,7 +124,7 @@ export async function saveBagType(_: FormState, form: FormData): Promise<FormSta
   if (price * 10 > menuValue * 7) return { error: 'The price must be at least 30% below the menu value.' }
   const bag = {
     title: text(form, 'title'), description: text(form, 'description'), veg: form.get('veg') === 'true',
-    menu_value: menuValue, price,
+    photo: text(form, 'photo') || null, menu_value: menuValue, price,
   }
   const supabase = await createClient()
   const { data, error } = id

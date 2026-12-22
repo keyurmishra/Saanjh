@@ -24,11 +24,12 @@ One app, one shared database, three views: customers, shops and the Saanjh team.
 
 ## Pages
 
-- `/tonight`, `/login`, `/orders`: customers
+- `/`, `/tonight`, `/login`, `/orders`: customers
 - `/shop/login`, `/shop`: owners and staff
 - `/admin/login`, `/admin`: the Saanjh team
 
-The home page `/` is still the design demo with sample listings.
+Commission is 0% and hidden, along with payouts, until the terms with shops are agreed.
+To bring it back, set `COMMISSION_ON` in `lib/features.ts` and a rate for each shop.
 
 ## Run it on a computer
 
@@ -56,9 +57,12 @@ Check the separation rules after any database change:
 
        insert into public.admins (phone, name, role) values ('91XXXXXXXXXX', 'Your name', 'super_admin');
 
-5. Set the two values from `.env.example` in Vercel.
+5. For a prototype without SMS, add test numbers in Authentication with a **different random code for each
+   number** and an end date. Never use `123456` online, never publish the numbers, and keep only made-up
+   data in the database. Anyone with a number and its code can log in as that person.
+6. Set the two values from `.env.example` in Vercel.
 
 ## Not built yet
 
 Online payment and automatic split, QR codes, the closing-time price drop, the first-order discount,
-photos, reviews, and WhatsApp messages. See the product brief.
+photo uploads, reviews, and WhatsApp messages. See the product brief.

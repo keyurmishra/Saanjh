@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import { ActionForm } from '@/components/account/action-form'
 import { requireAdmin } from '@/lib/access'
 import { recordPayout, setCommission, setShopStatus } from '@/lib/actions'
+import { COMMISSION_ON } from '@/lib/features'
 import { ROLE_LABEL, showPhone, STATUS_LABEL } from '@/lib/format'
 import { createClient } from '@/lib/supabase/server'
 
@@ -38,7 +39,7 @@ export default async function AdminShop({ params }: { params: Promise<{ id: stri
               <dt>IFSC</dt><dd>{bank.data.ifsc}</dd>
             </>
           ) : <><dt>PAN, bank</dt><dd>The owner has not added these yet.</dd></>}
-          <dt>Commission</dt><dd>{Number(terms.data!.commission_rate)}%</dd>
+          {COMMISSION_ON && <><dt>Commission</dt><dd>{Number(terms.data!.commission_rate)}%</dd></>}
           {team.data!.map((person) => <div key={person.id} style={{ display: 'contents' }}><dt>{ROLE_LABEL[person.role]}</dt><dd>{person.name}, {showPhone(person.phone)}</dd></div>)}
         </dl>
         {shop.status === 'approved' && bank.data && !bank.data.verified_at && <p className="note">The owner changed the bank details after the last check. Call them before you confirm.</p>}
@@ -52,7 +53,7 @@ export default async function AdminShop({ params }: { params: Promise<{ id: stri
           </ActionForm>
         )}
       </section>
-      {role === 'super_admin' && (
+      {COMMISSION_ON && role === 'super_admin' && (
         <section>
           <h2>Commission and payouts</h2>
           <ActionForm action={setCommission} submit="Save rate" quiet hidden={{ shop: shop.id }} className="line">

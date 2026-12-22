@@ -2,10 +2,10 @@ import Link from 'next/link'
 import { signOut } from '@/lib/actions'
 import { getAccess } from '@/lib/access'
 
-export async function Header({ area }: { area?: string }) {
+export async function Header({ area, over }: { area?: string; over?: boolean }) {
   const access = await getAccess()
   return (
-    <header className="top">
+    <header className={over ? 'top over' : 'top'}>
       <Link href="/" className="word">saanjh<i>.</i></Link>
       {area && <span className="area">{area}</span>}
       <div className="grow" />

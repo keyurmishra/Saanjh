@@ -79,7 +79,7 @@ create table public.shop_bank_details (
 
 create table public.shop_terms (
   shop_id uuid primary key references public.shops (id) on delete cascade,
-  commission_rate numeric(4, 2) not null default 30 check (commission_rate between 0 and 50)
+  commission_rate numeric(4, 2) not null default 0 check (commission_rate between 0 and 50)
 );
 
 -- What a shop sells and at what price. Owners set these, staff only pick one.
@@ -89,6 +89,8 @@ create table public.bag_types (
   title text not null check (char_length(title) between 2 and 80),
   description text not null default '' check (char_length(description) <= 400),
   veg boolean not null,
+  -- one of the pictures in public/images/food, until shops can upload their own
+  photo text check (photo in ('croissant', 'loaf', 'painchoc', 'spread', 'tarts', 'tying')),
   menu_value integer not null check (menu_value between 50 and 20000),
   price integer not null check (price >= 19),
   active boolean not null default true,
@@ -106,6 +108,7 @@ create table public.listings (
   title text not null,
   description text not null,
   veg boolean not null,
+  photo text,
   menu_value integer not null,
   price integer not null,
   qty_total integer not null check (qty_total between 1 and 50),
@@ -239,8 +242,8 @@ grant select on
   public.admin_log
   to authenticated;
 -- The only direct writes. Everything else goes through a function.
-grant insert (shop_id, title, description, veg, menu_value, price) on public.bag_types to authenticated;
-grant update (title, description, veg, menu_value, price, active) on public.bag_types to authenticated;
+grant insert (shop_id, title, description, veg, photo, menu_value, price) on public.bag_types to authenticated;
+grant update (title, description, veg, photo, menu_value, price, active) on public.bag_types to authenticated;
 grant update (paused, qty_left) on public.listings to authenticated;
 
 create policy "own profile, or any admin" on public.profiles for select to authenticated
@@ -520,9 +523,9 @@ begin
     or v_from > now() + interval '24 hours' then
     raise exception 'The pickup window must be 15 minutes to 8 hours long and start within a day.' using errcode = 'P0001';
   end if;
-  insert into public.listings (shop_id, bag_type_id, title, description, veg, menu_value, price,
+  insert into public.listings (shop_id, bag_type_id, title, description, veg, photo, menu_value, price,
     qty_total, qty_left, pickup_from, pickup_till)
-  values (v_type.shop_id, v_type.id, v_type.title, v_type.description, v_type.veg, v_type.menu_value, v_type.price,
+  values (v_type.shop_id, v_type.id, v_type.title, v_type.description, v_type.veg, v_type.photo, v_type.menu_value, v_type.price,
     p_qty, p_qty, v_from, p_pickup_till)
   returning id into v_id;
   return v_id;

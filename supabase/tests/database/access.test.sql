@@ -31,7 +31,7 @@ insert into shops (id, slug, name, type, area, address, fssai_no, status) values
   ('22222222-0000-4000-8000-00000000000a', 'test-a', 'Shop A', 'bakery', 'Area', 'Address A', '11111111111111', 'approved'),
   ('22222222-0000-4000-8000-00000000000b', 'test-b', 'Shop B', 'cafe', 'Area', 'Address B', '22222222222222', 'approved'),
   ('22222222-0000-4000-8000-00000000000c', 'test-c', 'Shop C', 'cafe', 'Area', 'Address C', '33333333333333', 'pending');
-insert into shop_terms (shop_id) select id from shops where slug like 'test-%';
+insert into shop_terms (shop_id, commission_rate) select id, 30 from shops where slug like 'test-%';
 insert into shop_members (shop_id, phone, name, role) values
   ('22222222-0000-4000-8000-00000000000a', '918000000005', 'Owner A', 'owner'),
   ('22222222-0000-4000-8000-00000000000a', '918000000006', 'Staff A', 'staff'),

@@ -1,6 +1,7 @@
 import { ActionForm } from '@/components/account/action-form'
 import { requireShop } from '@/lib/access'
 import { saveBankDetails } from '@/lib/actions'
+import { COMMISSION_ON } from '@/lib/features'
 import { day, rupees } from '@/lib/format'
 import { createClient } from '@/lib/supabase/server'
 
@@ -28,12 +29,12 @@ export default async function MoneyPage({ params }: { params: Promise<{ shopId: 
         <div className="stats">
           <div><b>{sales.data!.length}</b>orders picked up</div>
           <div><b>{rupees(yours + commission)}</b>paid by customers</div>
-          <div><b>{rupees(commission)}</b>Saanjh commission</div>
-          <div><b>{rupees(yours)}</b>your share</div>
+          {COMMISSION_ON && <div><b>{rupees(commission)}</b>Saanjh commission</div>}
+          {COMMISSION_ON && <div><b>{rupees(yours)}</b>your share</div>}
         </div>
-        <p className="muted">Your commission rate is {Number(terms.data!.commission_rate)}%. Customers pay you at the counter for now.</p>
+        <p className="muted">Customers pay you at the counter.{COMMISSION_ON && ` Your commission rate is ${Number(terms.data!.commission_rate)}%.`}</p>
       </section>
-      {payouts.data!.length > 0 && (
+      {COMMISSION_ON && payouts.data!.length > 0 && (
         <section>
           <h2>Payouts</h2>
           <div className="scroll"><table>

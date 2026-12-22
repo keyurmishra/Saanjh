@@ -27,10 +27,10 @@ insert into public.shop_bank_details (shop_id, pan, account_name, account_number
   ('00000000-0000-4000-8000-00000000000a', 'ABCDE1234F', 'Test Sharma Bakery', '000000000001', 'TEST0000001', now()),
   ('00000000-0000-4000-8000-00000000000c', 'ABCDE1234G', 'Test Green Cafe', '000000000002', 'TEST0000002', now());
 
-insert into public.bag_types (id, shop_id, title, description, veg, menu_value, price) values
-  ('00000000-0000-4000-8000-0000000000a1', '00000000-0000-4000-8000-00000000000a', 'Evening bakery bag', 'A mix of today''s breads and pastries.', true, 500, 199),
-  ('00000000-0000-4000-8000-0000000000b1', '00000000-0000-4000-8000-00000000000b', 'Bread bag', 'Two loaves baked this morning.', true, 240, 99),
-  ('00000000-0000-4000-8000-0000000000c1', '00000000-0000-4000-8000-00000000000c', 'Cafe surprise bag', 'Sandwiches and a cake slice.', false, 450, 179);
-insert into public.listings (shop_id, bag_type_id, title, description, veg, menu_value, price, qty_total, qty_left, pickup_from, pickup_till)
-select shop_id, id, title, description, veg, menu_value, price, 5, 5, now(), now() + interval '4 hours'
+insert into public.bag_types (id, shop_id, title, description, veg, photo, menu_value, price) values
+  ('00000000-0000-4000-8000-0000000000a1', '00000000-0000-4000-8000-00000000000a', 'Evening bakery bag', 'A mix of today''s breads and pastries.', true, 'tying', 500, 199),
+  ('00000000-0000-4000-8000-0000000000b1', '00000000-0000-4000-8000-00000000000b', 'Bread bag', 'Two loaves baked this morning.', true, 'loaf', 240, 99),
+  ('00000000-0000-4000-8000-0000000000c1', '00000000-0000-4000-8000-00000000000c', 'Cafe surprise bag', 'Sandwiches and a cake slice.', false, 'tarts', 450, 179);
+insert into public.listings (shop_id, bag_type_id, title, description, veg, photo, menu_value, price, qty_total, qty_left, pickup_from, pickup_till)
+select shop_id, id, title, description, veg, photo, menu_value, price, 5, 5, now(), now() + interval '4 hours'
 from public.bag_types;
