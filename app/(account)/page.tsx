@@ -12,6 +12,7 @@ export default function HomePage() {
           <p className="eyebrow">{'//'} साँझ, the evening hour when good food finds a second home</p>
           <h1>Tonight&apos;s good food, <em>rescued</em> before closing.</h1>
           <p>Bakeries and restaurants near you post the good food they couldn&apos;t sell today. Reserve a bag, collect it yourself before closing, and keep it out of the bin.</p>
+          <p className="eyebrow">Many more discounts are waiting for you</p>
           <Link className="btn light" href="/tonight">Find tonight&apos;s bags</Link>
         </div>
       </div>
