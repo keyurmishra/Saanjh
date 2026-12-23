@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { ActionForm } from '@/components/account/action-form'
 import { Header } from '@/components/account/header'
+import { Refresher } from '@/components/account/refresher'
 import { getAccess } from '@/lib/access'
 import { cancelMyOrder, raiseComplaint } from '@/lib/actions'
 import { clock, day, rupees, STATUS_LABEL } from '@/lib/format'
@@ -23,6 +24,7 @@ export default async function OrdersPage() {
   return (
     <>
       <Header />
+      {orders.some((order) => order.status === 'reserved') && <Refresher />}
       <main>
         <h1>My bags</h1>
         {orders.length === 0 && <p className="note">You have not reserved anything yet. <Link className="link" href="/tonight">See tonight&apos;s food</Link></p>}

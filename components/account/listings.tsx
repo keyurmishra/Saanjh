@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { clock, percentOff, rupees } from '@/lib/format'
+import { clock, percentOff, pickupWindow, rupees } from '@/lib/format'
 import { createClient } from '@/lib/supabase/server'
 
 type Row = {
@@ -29,7 +29,7 @@ export async function Listings({ limit = 60 }: { limit?: number }) {
           <h3>{item.title}</h3>
           <p className="muted">{item.shops.name}, {item.shops.area}</p>
           {item.description && <p>{item.description}</p>}
-          <p>{item.veg ? 'Veg' : 'Non-veg'} · {item.qty_left} left · Pickup till {clock(item.pickup_till)}</p>
+          <p>{item.veg ? 'Veg' : 'Non-veg'} · {item.qty_left} left · Pickup {new Date(item.pickup_from) > new Date() ? pickupWindow(item.pickup_from, item.pickup_till) : `till ${clock(item.pickup_till)}`}</p>
           <div className="row">
             <span><span className="price">{rupees(item.price)}</span> <s>{rupees(item.menu_value)}</s></span>
             <Link className="btn" href={`/tonight/${item.id}`} aria-label={`Reserve ${item.title} from ${item.shops.name}`}>Reserve</Link>
